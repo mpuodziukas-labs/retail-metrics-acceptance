@@ -92,12 +92,12 @@ def test_makefile_does_not_replace_the_shell():
 def test_no_make_target_has_a_prerequisite_so_test_never_runs_regen():
     heads = {m.group(1): m.group(2).strip()
              for m in (re.match(r"^([\w-]+):(.*)$", l) for l in _make_lines()) if m}
-    assert heads == {"test": "", "regen": "", "selftest": ""}
+    assert heads == {"test": "", "regen": "", "selftest": "", "mutants": ""}
 
 
 def test_no_recipe_line_starts_with_a_dash():
     recipes = [l for l in _make_lines() if l.startswith("\t")]
-    assert len(recipes) == 3
+    assert len(recipes) == 4
     assert not [l for l in recipes if l.lstrip("\t @+").startswith("-")]
 
 

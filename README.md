@@ -10,6 +10,7 @@ A UK online gift retailer's stakeholders ask for revenue trends, top products pe
 make test       # acceptance tests, pipeline tests, doc drift tests
 make selftest   # plants a duplicate key and a NULL join key, expects the gate to go RED on both
 make regen      # rebuilds out/metrics.json, the dashboard, docs/recommendation.md and the Results block below
+make mutants    # applies 8 one-line source edits to a temp copy; exits 0 only if the tests fail on every one
 ```
 
 Open `dashboard/index.html` in a browser. Requirements and acceptance criteria: `docs/requirements.md`. Trace from requirement to test: `SPEC.md`.

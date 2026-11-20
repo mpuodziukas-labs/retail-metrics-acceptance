@@ -60,12 +60,12 @@ flowchart LR
 
 ## Quality dimensions used
 
-| Check | Dimension | Rule |
-|-------|-----------|------|
-| duplicate_order_lines | uniqueness | rows sharing (InvoiceNo, StockCode, InvoiceDate, Quantity, UnitPrice, CustomerID) beyond the first |
-| null_join_key | completeness | NULL StockCode on a row with positive quantity and price (an inner join to dim_products would drop its revenue) |
-| negative_price | validity | UnitPrice below zero |
-| orphan_rows | integrity | rows with positive quantity and price that are absent from clean_orders |
+| Check | Dimension | Rule | Proof |
+|-------|-----------|------|-------|
+| duplicate_order_lines | uniqueness | rows sharing (InvoiceNo, StockCode, InvoiceDate, Quantity, UnitPrice, CustomerID) beyond the first | `pytest tests/test_pipeline.py::test_baseline_records_known_duplicates` |
+| null_join_key | completeness | NULL StockCode on a row with positive quantity and price (an inner join to dim_products would drop its revenue) | `pytest tests/test_pipeline.py::test_null_key_line_with_a_price_is_counted` |
+| negative_price | validity | UnitPrice below zero | `pytest tests/test_pipeline.py::test_negative_price_detected` |
+| orphan_rows | integrity | rows with positive quantity and price that are absent from clean_orders | `pytest tests/test_pipeline.py::test_orphan_rows_check_alone_turns_the_gate_red` |
 
 Each check is compared with `data/quality_baseline.json`, the count the vendored sample is known to contain (3 exact duplicate lines, recorded rather than silently removed). The gate is RED when any observed count exceeds its baseline.
 

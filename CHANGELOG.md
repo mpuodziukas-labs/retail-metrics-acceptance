@@ -1,5 +1,6 @@
 # Changelog
 
+- test: SPEC rows cite the test that proves them; feat: make mutants runs an in-repo mutant runner
 - docs: add spec and requirement trace
 - test: add acceptance, pipeline and doc tests (red first)
 - feat: add SQL metrics layer, loader and quality gate

@@ -1,4 +1,4 @@
-.PHONY: test regen selftest
+.PHONY: test regen selftest mutants
 test:
 	pytest -q -p no:cacheprovider
 
@@ -7,3 +7,6 @@ regen:
 
 selftest:
 	python3 pipeline/selftest.py
+
+mutants:
+	python3 mutants.py
