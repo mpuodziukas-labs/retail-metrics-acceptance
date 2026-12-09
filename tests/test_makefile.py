@@ -108,11 +108,11 @@ def _ci_lines():
 
 
 def test_ci_checks_out_with_actions_checkout_v4():
-    assert "      - uses: actions/checkout@v4" in _ci_lines()
+    assert any(re.fullmatch(r"      - uses: actions/checkout@[0-9a-f]{40} # v4", l) for l in _ci_lines())
 
 
 def test_ci_sets_up_python_with_setup_python_v5_and_never_node():
-    assert "      - uses: actions/setup-python@v5" in _ci_lines()
+    assert any(re.fullmatch(r"      - uses: actions/setup-python@[0-9a-f]{40} # v5", l) for l in _ci_lines())
     assert "node" not in _ci().lower()
 
 
@@ -136,3 +136,10 @@ def test_ci_pytest_step_runs_the_tests_folder_and_does_not_only_collect():
     assert step == ["- run: pytest -q"]
     ini = (ROOT / "pytest.ini").read_text(encoding="utf-8").splitlines()
     assert "testpaths = tests" in [l.strip() for l in ini]
+
+
+def test_every_third_party_uses_is_pinned_to_a_sha_with_a_version_comment():
+    uses = [l for p in sorted((ROOT / ".github" / "workflows").glob("*.y*ml")) for l in p.read_text(encoding="utf-8").splitlines() if re.match(r"\s*(-\s*)?uses:", l)]
+    assert uses
+    for l in uses:
+        assert re.search(r"uses:\s*[\w.-]+/[\w./-]+@[0-9a-f]{40} # v\d+\s*$", l), l
