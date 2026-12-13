@@ -1,5 +1,6 @@
 # Changelog
 
+- docs: SPEC source row paraphrases the validity definition
 - test: SPEC rows cite the test that proves them; feat: make mutants runs an in-repo mutant runner
 - docs: add spec and requirement trace
 - test: add acceptance, pipeline and doc tests (red first)
