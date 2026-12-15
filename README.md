@@ -6,6 +6,14 @@ A UK online gift retailer's stakeholders ask for revenue trends, top products pe
 
 ## Run it in 60 seconds
 
+### Quickstart
+
+```
+make test
+```
+
+### Other targets
+
 ```
 make test       # acceptance tests, pipeline tests, doc drift tests
 make selftest   # plants a duplicate key and a NULL join key, expects the gate to go RED on both
