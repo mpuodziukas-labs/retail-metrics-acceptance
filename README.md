@@ -1,6 +1,6 @@
 # retail-metrics-acceptance
 
-Proves: each stakeholder requirement for a retail metrics layer is an executable acceptance test, and a planted bad row is caught. Verify in 60s: `make test`.
+Shows: each stakeholder requirement for a retail metrics layer is an executable acceptance test, and a planted bad row is caught. Run it in 60s: `make test`.
 
 A UK online gift retailer's stakeholders ask for revenue trends, top products per country, repeat-purchase and retention figures, cancellation rate and average order value. Queries alone do not show that a number is right or that the data under it is sound. This repo answers each request as a SQL view, a user story with Given/When/Then criteria, and a pytest id that executes it, with a quality gate in front that stops the pipeline on bad rows.
 

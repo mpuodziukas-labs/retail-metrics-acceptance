@@ -23,6 +23,9 @@
 - test: pin that a non-overflow sqlite error reaches the caller unchanged
 - fix: make the 64-bit range check constant-time for any number; pin a 1e19 price
 - docs: test receipt shows the current 346 tests; red-first receipt says what it proves
+## Unreleased
+- docs: plain wording in README (2026-12-14)
+
 ## 2026-12-13
 
 - ci: hash-locked test dependencies (--require-hashes) and SHA-pinned actions
