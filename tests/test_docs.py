@@ -106,6 +106,20 @@ def test_trace_table_proven_rows_have_existing_tests():
         assert not TEST_ID.search(l)
 
 
+SQL_KEYWORDS = ("select", "from", "where", "join", "group", "order", "case", "when", "then", "else", "end",
+                "with", "as", "on", "and", "or", "by", "over", "partition", "left", "inner", "union", "having")
+
+
+def test_sql_reserved_keywords_are_uppercase():
+    files = sorted((ROOT / "sql").glob("*.sql"))
+    assert len(files) == 9
+    for f in files:
+        text = re.sub(r"--[^\n]*", "", f.read_text(encoding="utf-8"))
+        text = re.sub(r"'[^']*'", "''", text)
+        for w in re.findall(r"[A-Za-z_]+", text):
+            assert w not in SQL_KEYWORDS, (f.name, w)
+
+
 def test_trace_table_partial_row_states_its_limit():
     (row,) = _of("PARTIAL")
     assert row.startswith("| Communication |")

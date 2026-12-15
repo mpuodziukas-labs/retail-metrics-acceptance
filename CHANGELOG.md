@@ -1,5 +1,6 @@
 # Changelog
 
+- build: ship-standard spec rows carry commands; CI test follows the hash-locked install; SQL keyword case test
 - docs: SPEC source row paraphrases the validity definition
 - test: SPEC rows cite the test that proves them; feat: make mutants runs an in-repo mutant runner
 - docs: add spec and requirement trace

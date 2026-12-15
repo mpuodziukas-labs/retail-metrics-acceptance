@@ -63,7 +63,7 @@ def test_ci_python_is_3_10_or_later():
 
 def test_ci_installs_pytest_before_running_the_suite_and_the_selftest():
     steps = [l.strip() for l in _ci().splitlines() if l.strip().startswith("- run:")]
-    assert steps == ["- run: pip install pytest", "- run: pytest -q",
+    assert steps == ["- run: pip install --require-hashes -r requirements-dev.txt", "- run: pytest -q",
                      "- run: python3 pipeline/selftest.py"]
 
 

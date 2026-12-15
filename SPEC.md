@@ -14,7 +14,7 @@ Data: 15,000-row fixed-seed sample of UCI Online Retail (see `data/SOURCE.md`). 
 | E2 | `make selftest` | exit 0 only if the planted duplicate key and the planted NULL join key both turn the quality gate RED and the clean sample stays GREEN |
 | E3 | `make regen` twice | `git diff --stat` empty after the second run |
 | E4 | `pytest tests/test_docs.py::test_readme_results_block_drift` | README Results block equals generated block |
-| E5 | banned-word grep | prints nothing (dataset product descriptions exempt) |
+| E5 | `dewatermark --check README.md SPEC.md CHANGELOG.md` | exit 0, no hits |
 | E6 | `pytest tests/test_docs.py::test_trace_table_proven_rows_have_existing_tests` | every PROVEN row names a test id that exists |
 | E7 | `git status --short` | empty, one author identity in history |
 
@@ -36,11 +36,11 @@ Counts are out of 10 US-remote postings per title (Data Analyst, Business Analys
 | ETL / pipelines | data 5/10, business 0/10, operations 1/10 | `pipeline/run.py` | `tests/test_pipeline.py::test_load_row_count_equals_csv` | PROVEN |
 | Data quality | data 1/10, business 2/10, operations 3/10 | `pipeline/run.py` quality checks | `tests/test_pipeline.py::test_mutant_disabled_quality_check_lets_fault_through` | PROVEN |
 | Communication | data 7/10, business 9/10, operations 9/10 | `docs/recommendation.md` | `tests/test_docs.py::test_recommendation_matches_regen` | PARTIAL: written output, numbers tested; no live presentation |
-| Agile ticketing | data 1/10, business 6/10, operations 0/10 | none | none | GAP |
-| Spreadsheets | data 2/10, business 2/10, operations 4/10 | none | none | GAP |
-| A BI tool | data 4/10, business 2/10, operations 0/10 | none | none | GAP |
-| A cloud warehouse | data 4/10, business 0/10, operations 0/10 | none | none | GAP |
-| Statistics / A-B testing | data 2/10, business 2/10, operations 0/10 | none | none | GAP |
+| Agile ticketing | data 1/10, business 6/10, operations 0/10 | `none` | `none` | GAP |
+| Spreadsheets | data 2/10, business 2/10, operations 4/10 | `none` | `none` | GAP |
+| A BI tool | data 4/10, business 2/10, operations 0/10 | `none` | `none` | GAP |
+| A cloud warehouse | data 4/10, business 0/10, operations 0/10 | `none` | `none` | GAP |
+| Statistics / A-B testing | data 2/10, business 2/10, operations 0/10 | `none` | `none` | GAP |
 
 GAP rows are not claimed anywhere in this repo.
 
@@ -106,8 +106,8 @@ Each check is compared with `data/quality_baseline.json`, the count the vendored
 
 Fetched 2026-11-17. Only lines actually returned by the fetch are quoted.
 
-| Name | URL | Line relied on | Fetched |
-|------|-----|----------------|---------|
-| Agile Alliance, Given-When-Then | https://www.agilealliance.org/glossary/gwt/ | "The Given-When-Then formula is a template intended to guide the writing of acceptance tests for a User Story." Given = "some context", When = "some action is carried out", Then = "a particular set of observable consequences should obtain." | 2026-11-17 |
-| SQL Style Guide (Simon Holywell) | https://www.sqlstyle.guide/ | "Always use uppercase for the reserved keywords like SELECT and WHERE." and "Use underscores where you would naturally include a space in the name (first name becomes first_name)." | 2026-11-17 |
-| Wikipedia, Data quality | https://en.wikipedia.org/wiki/Data_quality | Section "Dimensions of data quality" names completeness, validity, uniqueness and conformity or integrity among its dimensions; the same section defines validity as data being useful, accurate and correct for their application (paraphrased, not a quote). | 2026-11-17 |
+| Name | URL | Line relied on | Fetched | Checked by |
+|------|-----|----------------|---------|------------|
+| Agile Alliance, Given-When-Then | https://www.agilealliance.org/glossary/gwt/ | "The Given-When-Then formula is a template intended to guide the writing of acceptance tests for a User Story." Given = "some context", When = "some action is carried out", Then = "a particular set of observable consequences should obtain." | 2026-11-17 | `pytest tests/test_docs.py::test_every_story_names_an_existing_test` |
+| SQL Style Guide (Simon Holywell) | https://www.sqlstyle.guide/ | "Always use uppercase for the reserved keywords like SELECT and WHERE." and "Use underscores where you would naturally include a space in the name (first name becomes first_name)." | 2026-11-17 | `pytest tests/test_docs.py::test_sql_reserved_keywords_are_uppercase` |
+| Wikipedia, Data quality | https://en.wikipedia.org/wiki/Data_quality | Section "Dimensions of data quality" names completeness, validity, uniqueness and conformity or integrity among its dimensions; the same section defines validity as data being useful, accurate and correct for their application (paraphrased, not a quote). | 2026-11-17 | `pytest tests/test_pipeline.py::test_quality_reports_four_named_dimensions` |
