@@ -2,7 +2,29 @@
 
 Shows: each stakeholder requirement for a retail metrics layer is an executable acceptance test, and a planted bad row is caught. Run it in 60s: `make test`.
 
-A UK online gift retailer's stakeholders ask for revenue trends, top products per country, repeat-purchase and retention figures, cancellation rate and average order value. Queries alone do not show that a number is right or that the data under it is sound. This repo answers each request as a SQL view, a user story with Given/When/Then criteria, and a pytest id that executes it, with a quality gate in front that stops the pipeline on bad rows.
+<!-- if-then:begin sha=0b95b90e -->
+Turns the data gate RED on duplicate lines, null join keys or orphan rows over a limit.
+
+| if | then | expect |
+|---|---|---|
+| you want to see planted bad rows caught while the clean sample stays GREEN; the selftest exits 0 | run `make selftest` | exit 0, last lines below |
+
+```text
+ok  negative_price (validity): observed 0, allowed 0
+ok  orphan_rows (integrity): observed 0, allowed 0
+GATE GREEN: wrote m.json
+selftest clean sample stays green: yes
+SELFTEST PASS
+```
+
+| caught | limit |
+|---|---|
+| RED duplicate_order_lines observed 4, allowed 3; RED null_join_key observed 1, allowed 0; RED orphan_rows observed 1, allowed 0; clean sample stays GREEN; SELFTEST PASS | Runs on a sample extract, and its last month is partial. |
+
+Exit 0 means these checks passed on this repo's own cases. It does not grade any other result.
+<!-- if-then:end -->
+
+A UK online gift retailer's stakeholders ask for revenue trends, top products per country, repeat-purchase and retention figures, cancellation rate and average order value. Queries alone do not show that a number is right or that the data under it is sound. This repo answers each request as a SQL view, a user story with Given/When/Then criteria, and a pytest id that executes it. A quality gate in front stops the pipeline on bad rows.
 
 ## Run it in 60 seconds
 
